@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal Kimia</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  margin:0;
+  padding:20px;
+}
+.container {
+  max-width:900px;
+  margin:auto;
+}
+.card {
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+h2 {
+  text-align:center;
+  margin-bottom:20px;
+}
+.question {
+  margin-bottom:20px;
+  padding:15px;
+  border-radius:10px;
+  background:#f9fafc;
+}
+.question p {
+  font-weight:600;
+}
+label {
+  display:block;
+  padding:8px;
+  margin:5px 0;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.2s;
+}
+label:hover {
+  background:#e3f2fd;
+}
+button {
+  padding:12px 18px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px 5px;
+}
+.btn-submit {
+  background:#4caf50;
+  color:white;
+}
+.btn-reset {
+  background:#f44336;
+  color:white;
+}
+.result {
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin-top:20px;
+}
+.explanation {
+  margin-top:8px;
+  font-size:14px;
+}
+.correct { color:green; }
+.wrong { color:red; }
+.progress {
+  height:10px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.progress-bar {
+  height:100%;
+  width:0%;
+  background:#4caf50;
+  transition:0.3s;
+}
+sub {
+  vertical-align: sub;
+  font-size: 0.8em;
+}
+sup {
+  vertical-align: super;
+  font-size: 0.8em;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h2>🧪 Latihan Soal Kimia</h2>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<form id="quizForm"></form>
+<div style="text-align:center">
+<button class="btn-submit" onclick="submitQuiz()">Selesai</button>
+<button class="btn-reset" onclick="resetQuiz()">Reset</button>
+</div>
+<div class="result" id="result"></div>
+</div>
+</div>
+
+<script>
+const questions = [
+{q:"1. Apa rumus kimia air?",options:["CO<sub>2</sub>","H<sub>2</sub>O","O<sub>2</sub>","HCl"],answer:1,explanation:"Air tersusun dari H<sub>2</sub>O"},
+{q:"2. pH < 7 bersifat?",options:["Asam","Basa","Netral","Garam"],answer:0,explanation:"pH kurang dari 7 menunjukkan sifat asam"},
+{q:"3. NaCl termasuk?",options:["Asam","Basa","Garam","Unsur"],answer:2,explanation:"NaCl adalah garam"},
+{q:"4. Ion berikut yang bermuatan +2 adalah?",options:["Na<sup>+</sup>","Ca<sup>2+</sup>","Cl<sup>-</sup>","O<sup>2-</sup>"],answer:1,explanation:"Ca<sup>2+</sup> memiliki muatan +2"},
+{q:"5. Reaksi pembakaran membutuhkan?",options:["CO<sub>2</sub>","O<sub>2</sub>","N<sub>2</sub>","H<sub>2</sub>"],answer:1,explanation:"Pembakaran memerlukan O<sub>2</sub>"},
+{q:"6. HCl adalah?",options:["Basa","Asam","Garam","Logam"],answer:1,explanation:"HCl adalah asam kuat"},
+{q:"7. Unsur O adalah?",options:["Emas","Oksigen","Osmium","Natrium"],answer:1,explanation:"O adalah oksigen"},
+{q:"8. Basa memiliki pH?",options:["<7","=7",">7","=0"],answer:2,explanation:"Basa pH > 7"},
+{q:"9. CO<sub>2</sub> adalah?",options:["Oksigen","Karbon dioksida","Nitrogen","Hidrogen"],answer:1,explanation:"CO<sub>2</sub> adalah karbon dioksida"},
+{q:"10. Partikel negatif?",options:["Proton","Neutron","Elektron","Atom"],answer:2,explanation:"Elektron bermuatan negatif"},
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+let html = `<div class="question"><p>${item.q}</p>`;
+item.options.forEach((opt,i)=>{
+html += `<label><input type="radio" name="q${index}" value="${i}" onchange="updateProgress()"> ${opt}</label>`;
+});
+html += `<div id="exp${index}" class="explanation"></div></div>`;
+form.innerHTML += html;
+});
+
+function updateProgress(){
+let answered = document.querySelectorAll('input[type=radio]:checked').length;
+let percent = (answered/questions.length)*100;
+document.getElementById("progressBar").style.width = percent+"%";
+}
+
+function submitQuiz(){
+event.preventDefault();
+let score=0;
+questions.forEach((item,index)=>{
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+let exp=document.getElementById(`exp${index}`);
+if(selected){
+if(parseInt(selected.value)===item.answer){
+score++;
+exp.innerHTML=`<span class='correct'>✔ Benar</span> - ${item.explanation}`;
+}else{
+exp.innerHTML=`<span class='wrong'>✘ Salah</span> - ${item.explanation}`;
+}
+}else{
+exp.innerHTML=`<span class='wrong'>Tidak dijawab</span> - ${item.explanation}`;
+}
+});
+document.getElementById("result").innerHTML = `Nilai Kamu: ${score*10}`;
+}
+
+function resetQuiz(){
+document.getElementById("quizForm").reset();
+document.getElementById("result").innerHTML="";
+document.querySelectorAll('.explanation').forEach(e=>e.innerHTML="");
+document.getElementById("progressBar").style.width="0%";
+}
+</script>
+</body>
+</html>
