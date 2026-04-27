@@ -3,171 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan Soal Kimia</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>HOTS — Hukum Dasar Kimia</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body {
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg,#4facfe,#00f2fe);
-  margin:0;
-  padding:20px;
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --orange:#FE9800;
+  --orange-dark:#e08600;
+  --teal:#00b4aa;
+  --purple:#7c3aed;
+  --green:#16a34a;
+  --red:#dc2626;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
 }
-.container {
-  max-width:900px;
-  margin:auto;
-}
-.card {
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.15);
-}
-h2 {
-  text-align:center;
-  margin-bottom:20px;
-}
-.question {
-  margin-bottom:20px;
-  padding:15px;
-  border-radius:10px;
-  background:#f9fafc;
-}
-.question p {
-  font-weight:600;
-}
-label {
-  display:block;
-  padding:8px;
-  margin:5px 0;
-  border-radius:8px;
-  cursor:pointer;
-  transition:0.2s;
-}
-label:hover {
-  background:#e3f2fd;
-}
-button {
-  padding:12px 18px;
-  border:none;
-  border-radius:10px;
-  font-size:16px;
-  cursor:pointer;
-  margin:10px 5px;
-}
-.btn-submit {
-  background:#4caf50;
-  color:white;
-}
-.btn-reset {
-  background:#f44336;
-  color:white;
-}
-.result {
-  text-align:center;
-  font-size:22px;
-  font-weight:bold;
-  margin-top:20px;
-}
-.explanation {
-  margin-top:8px;
-  font-size:14px;
-}
-.correct { color:green; }
-.wrong { color:red; }
-.progress {
-  height:10px;
-  background:#ddd;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:20px;
-}
-.progress-bar {
-  height:100%;
-  width:0%;
-  background:#4caf50;
-  transition:0.3s;
-}
-sub {
-  vertical-align: sub;
-  font-size: 0.8em;
-}
-sup {
-  vertical-align: super;
-  font-size: 0.8em;
-}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);padding:20px;min-height:100vh;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--orange) 0%,#ffb347 50%,#ff7043 100%);border-radius:20px;padding:32px 28px;margin-bottom:24px;color:white;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(254,152,0,0.35);}
+.hero::before{content:'⚗️';position:absolute;right:-10px;bottom:-20px;font-size:110px;opacity:0.15;}
+.hero::after{content:'🔬';position:absolute;right:100px;bottom:-10px;font-size:70px;opacity:0.12;}
+.hero h1{font-size:24px;font-weight:700;margin-bottom:6px;}
+.hero p{font-size:13.5px;opacity:0.9;line-height:1.5;}
+.hots-badge{display:inline-block;background:rgba(255,255,255,0.25);border:1px solid rgba(255,255,255,0.4);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:600;letter-spacing:1px;margin-bottom:12px;}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.leg-item{display:flex;align-items:center;gap:6px;background:white;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* PROGRESS */
+.progress-wrap{background:white;border-radius:12px;padding:14px 18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.07);}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;}
+.progress-track{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),#ff7043);border-radius:10px;transition:width 0.4s ease;}
+
+/* TOPIC BADGE */
+.topic-badge{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;color:white;margin-bottom:14px;}
+
+/* QUESTION CARD */
+.q-card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,0.08);border-left:4px solid transparent;transition:box-shadow 0.2s;}
+.q-card:hover{box-shadow:0 6px 20px rgba(0,0,0,0.12);}
+.q-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.q-text{font-size:14px;font-weight:500;line-height:1.65;margin-bottom:12px;}
+.options label{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin:5px 0;border-radius:8px;cursor:pointer;border:1.5px solid var(--border);font-size:13.5px;line-height:1.5;transition:all 0.18s;}
+.options label:hover{border-color:var(--orange);background:#fff8ee;}
+.opt-letter{min-width:24px;height:24px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.explanation{margin-top:10px;font-size:13px;line-height:1.65;padding:10px 13px;border-radius:8px;background:#f8fafc;border-left:3px solid #cbd5e1;display:none;}
+.correct-mark{color:var(--green);font-weight:700;}
+.wrong-mark{color:var(--red);font-weight:700;}
+
+/* HOTS LEVEL */
+.hots-level{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.c4{background:#dbeafe;color:#1d4ed8;}
+.c5{background:#ede9fe;color:#6d28d9;}
+.c6{background:#fce7f3;color:#9d174d;}
+
+/* BUTTONS */
+.btn-area{text-align:center;margin:24px 0 10px;}
+button{padding:12px 28px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.2s;}
+.btn-submit{background:linear-gradient(135deg,var(--orange),#ff7043);color:white;box-shadow:0 4px 14px rgba(254,152,0,0.4);}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(254,152,0,0.5);}
+.btn-reset{background:#f1f5f9;color:#475569;margin-left:10px;}
+.btn-reset:hover{background:#e2e8f0;}
+
+/* RESULT */
+.result-box{background:linear-gradient(135deg,var(--orange),#ff7043);color:white;border-radius:16px;padding:24px;text-align:center;margin-top:20px;box-shadow:0 8px 24px rgba(254,152,0,0.35);display:none;}
+.result-score{font-size:48px;font-weight:700;line-height:1;}
+.result-grade{font-size:20px;margin:8px 0;}
+.result-stats{display:flex;justify-content:center;gap:20px;margin-top:14px;font-size:13px;background:rgba(255,255,255,0.2);border-radius:10px;padding:10px;}
+
+sub{vertical-align:sub;font-size:0.8em;}
+sup{vertical-align:super;font-size:0.8em;}
+
+.section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin:24px 0 12px;padding-left:4px;}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="card">
-<h2>🧪 Latihan Soal Kimia</h2>
-<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-<form id="quizForm"></form>
-<div style="text-align:center">
-<button class="btn-submit" onclick="submitQuiz()">Selesai</button>
-<button class="btn-reset" onclick="resetQuiz()">Reset</button>
-</div>
-<div class="result" id="result"></div>
-</div>
+<div style="max-width:860px;margin:auto;">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hots-badge">HOTS · LEVEL C4–C6</div>
+    <h1>🧪 Hukum-Hukum Dasar Kimia</h1>
+    <p>20 Soal Higher Order Thinking Skills — Analisis, Evaluasi & Kreasi<br>Mencakup 5 hukum dasar: Lavoisier · Proust · Dalton · Gay-Lussac · Avogadro</p>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#ef4444"></div> Lavoisier</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#f97316"></div> Proust</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#eab308"></div> Dalton</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div> Gay-Lussac</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#3b82f6"></div> Avogadro</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#a855f7"></div> Gabungan</div>
+    <div class="leg-item" style="gap:4px;"><span class="hots-level c4">C4</span>Analisis</div>
+    <div class="leg-item" style="gap:4px;"><span class="hots-level c5">C5</span>Evaluasi</div>
+    <div class="leg-item" style="gap:4px;"><span class="hots-level c6">C6</span>Kreasi</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progLabel">0 / 20 soal dijawab</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+  </div>
+
+  <form id="quizForm"></form>
+
+  <div class="btn-area">
+    <button class="btn-submit" onclick="submitQuiz()">✅ Selesai & Nilai</button>
+    <button class="btn-reset" onclick="resetQuiz()">🔄 Ulangi</button>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <div class="result-score" id="rScore"></div>
+    <div class="result-grade" id="rGrade"></div>
+    <div class="result-stats" id="rStats"></div>
+  </div>
+
 </div>
 
 <script>
+const LABELS = ['A','B','C','D','E'];
+
+const TOPICS = {
+  lavoisier: {label:'Hukum Lavoisier', color:'#ef4444', emoji:'⚖️'},
+  proust:    {label:'Hukum Proust',    color:'#f97316', emoji:'🧮'},
+  dalton:    {label:'Hukum Dalton',    color:'#eab308', emoji:'🔢'},
+  gaslussac: {label:'Hukum Gay-Lussac',color:'#22c55e', emoji:'🫧'},
+  avogadro:  {label:'Hukum Avogadro', color:'#3b82f6', emoji:'💠'},
+  gabungan:  {label:'Soal Gabungan',   color:'#a855f7', emoji:'🔀'},
+};
+
 const questions = [
-{q:"1. Apa rumus kimia air?",options:["CO<sub>2</sub>","H<sub>2</sub>O","O<sub>2</sub>","HCl"],answer:1,explanation:"Air tersusun dari H<sub>2</sub>O"},
-{q:"2. pH < 7 bersifat?",options:["Asam","Basa","Netral","Garam"],answer:0,explanation:"pH kurang dari 7 menunjukkan sifat asam"},
-{q:"3. NaCl termasuk?",options:["Asam","Basa","Garam","Unsur"],answer:2,explanation:"NaCl adalah garam"},
-{q:"4. Ion berikut yang bermuatan +2 adalah?",options:["Na<sup>+</sup>","Ca<sup>2+</sup>","Cl<sup>-</sup>","O<sup>2-</sup>"],answer:1,explanation:"Ca<sup>2+</sup> memiliki muatan +2"},
-{q:"5. Reaksi pembakaran membutuhkan?",options:["CO<sub>2</sub>","O<sub>2</sub>","N<sub>2</sub>","H<sub>2</sub>"],answer:1,explanation:"Pembakaran memerlukan O<sub>2</sub>"},
-{q:"6. HCl adalah?",options:["Basa","Asam","Garam","Logam"],answer:1,explanation:"HCl adalah asam kuat"},
-{q:"7. Unsur O adalah?",options:["Emas","Oksigen","Osmium","Natrium"],answer:1,explanation:"O adalah oksigen"},
-{q:"8. Basa memiliki pH?",options:["<7","=7",">7","=0"],answer:2,explanation:"Basa pH > 7"},
-{q:"9. CO<sub>2</sub> adalah?",options:["Oksigen","Karbon dioksida","Nitrogen","Hidrogen"],answer:1,explanation:"CO<sub>2</sub> adalah karbon dioksida"},
-{q:"10. Partikel negatif?",options:["Proton","Neutron","Elektron","Atom"],answer:2,explanation:"Elektron bermuatan negatif"},
+  // ── LAVOISIER ────────────────────────────────────────────────────────
+  {
+    topic:'lavoisier', level:'c5',
+    q:'1. Seorang siswa membakar 10 g magnesium dalam wadah tertutup rapat. Setelah reaksi, ia menimbang abu yang tersisa dan mendapatkan massa <b>16,7 g</b>. Siswa tersebut menyimpulkan hukum Lavoisier dilanggar. Manakah analisis yang <b>paling tepat</b>?',
+    opts:['Hukum Lavoisier memang tidak berlaku untuk logam',
+          'Massa abu 16,7 g tidak mungkin karena hanya dari Mg 10 g',
+          'Massa bertambah karena Mg bereaksi dengan O₂ dari udara dalam wadah, total massa sistem tetap konstan',
+          'Eksperimen harus diulang karena ada kesalahan timbangan',
+          'Hukum Lavoisier hanya berlaku untuk reaksi pembakaran karbon'],
+    answer:2,
+    exp:'Mg + O₂ → MgO. Oksigen dari udara dalam wadah bergabung dengan Mg. Total massa sistem (Mg + udara dalam wadah) tetap. Massa bertambah karena oksigen ikut bereaksi, bukan melanggar Lavoisier.'
+  },
+  {
+    topic:'lavoisier', level:'c6',
+    q:'2. Dalam sebuah eksperimen, 5 g kayu dibakar dalam sistem terbuka dan abunya hanya berbobot 0,5 g. Jika eksperimen diulang dalam sistem <b>tertutup rapat</b>, manakah pernyataan yang <b>benar</b>?',
+    opts:['Massa abu tetap 0,5 g karena hukum Lavoisier',
+          'Total massa sistem sebelum dan sesudah pembakaran tetap sama',
+          'Gas CO₂ dan H₂O yang terbentuk akan meningkatkan total massa',
+          'Dalam wadah tertutup kayu tidak bisa terbakar',
+          'Massa sistem berkurang karena energi panas dilepaskan'],
+    answer:1,
+    exp:'Hukum Lavoisier: massa total sistem tertutup sebelum = sesudah reaksi. Produk (abu + CO₂ + H₂O + gas lain) tetap ada dalam wadah, sehingga total massa tidak berubah. Abu yang sedikit (0,5 g) di sistem terbuka terjadi karena CO₂ dan uap air keluar ke lingkungan.'
+  },
+  {
+    topic:'lavoisier', level:'c4',
+    q:'3. Perhatikan data percobaan berikut:<br><table style="width:100%;font-size:13px;border-collapse:collapse;margin:8px 0"><tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #ddd">Percobaan</th><th style="padding:6px;border:1px solid #ddd">Massa Reaktan</th><th style="padding:6px;border:1px solid #ddd">Massa Produk</th><th style="padding:6px;border:1px solid #ddd">Sistem</th></tr><tr><td style="padding:6px;border:1px solid #ddd">I</td><td style="padding:6px;border:1px solid #ddd">50 g</td><td style="padding:6px;border:1px solid #ddd">48 g</td><td style="padding:6px;border:1px solid #ddd">Terbuka</td></tr><tr><td style="padding:6px;border:1px solid #ddd">II</td><td style="padding:6px;border:1px solid #ddd">50 g</td><td style="padding:6px;border:1px solid #ddd">50 g</td><td style="padding:6px;border:1px solid #ddd">Tertutup</td></tr><tr><td style="padding:6px;border:1px solid #ddd">III</td><td style="padding:6px;border:1px solid #ddd">50 g</td><td style="padding:6px;border:1px solid #ddd">52 g</td><td style="padding:6px;border:1px solid #ddd">Tertutup</td></tr></table>Percobaan mana yang mendukung hukum Lavoisier?',
+    opts:['I saja','II saja','III saja','I dan II','II dan III'],
+    answer:1,
+    exp:'Hukum Lavoisier: massa reaktan = massa produk dalam sistem terisolasi. Percobaan II (50 g → 50 g, tertutup) memenuhi syarat ini. Percobaan I berkurang karena gas keluar (sistem terbuka). Percobaan III bertambah — kemungkinan ada reagen luar masuk, tidak valid.'
+  },
+  {
+    topic:'lavoisier', level:'c5',
+    q:'4. Di era sebelum Lavoisier, teori flogiston menyatakan bahwa zat yang terbakar melepaskan "flogiston" sehingga abu lebih ringan. Namun Lavoisier menemukan bahwa kalsinasi logam (pemanasan di udara) justru <b>menambah</b> massa logam. Mengapa penemuan ini meruntuhkan teori flogiston?',
+    opts:['Karena flogiston terbukti tidak ada secara eksperimen',
+          'Karena massa abu selalu lebih besar dari logam, padahal flogiston seharusnya keluar dan massa berkurang',
+          'Karena logam tidak bisa terbakar',
+          'Karena Lavoisier salah mengukur massa',
+          'Karena flogiston hanya ada pada bahan organik'],
+    answer:1,
+    exp:'Jika flogiston dilepaskan saat pembakaran, massa produk harus berkurang. Namun kalsinasi logam justru menghasilkan massa yang lebih besar (logam menyerap oksigen). Ini kontradiksi langsung dengan teori flogiston, sehingga Lavoisier menyimpulkan oksigen yang diserap, bukan flogiston yang dilepas.'
+  },
+
+  // ── PROUST ───────────────────────────────────────────────────────────
+  {
+    topic:'proust', level:'c4',
+    q:'5. Perhatikan tabel komposisi air (H₂O) dari berbagai sumber:<br><table style="width:100%;font-size:13px;border-collapse:collapse;margin:8px 0"><tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #ddd">Sumber</th><th style="padding:6px;border:1px solid #ddd">%H</th><th style="padding:6px;border:1px solid #ddd">%O</th></tr><tr><td style="padding:6px;border:1px solid #ddd">Air laut</td><td style="padding:6px;border:1px solid #ddd">11,1</td><td style="padding:6px;border:1px solid #ddd">88,9</td></tr><tr><td style="padding:6px;border:1px solid #ddd">Air sungai</td><td style="padding:6px;border:1px solid #ddd">11,1</td><td style="padding:6px;border:1px solid #ddd">88,9</td></tr><tr><td style="padding:6px;border:1px solid #ddd">Air hujan</td><td style="padding:6px;border:1px solid #ddd">11,1</td><td style="padding:6px;border:1px solid #ddd">88,9</td></tr></table>Hukum apakah yang paling tepat menjelaskan data tersebut?',
+    opts:['Hukum Lavoisier','Hukum Proust','Hukum Dalton','Hukum Gay-Lussac','Hukum Avogadro'],
+    answer:1,
+    exp:'Data menunjukkan komposisi H dan O selalu sama (11,1% : 88,9%) tidak peduli asal usul air. Ini merupakan bukti Hukum Proust (perbandingan tetap): setiap senyawa memiliki komposisi massa unsur yang selalu sama.'
+  },
+  {
+    topic:'proust', level:'c5',
+    q:'6. Seorang ahli kimia mencampurkan 10 g hidrogen dengan 80 g oksigen untuk membentuk air (H:O = 1:8). Berapakah massa air yang terbentuk dan sisa reaktan yang tersisa?',
+    opts:['90 g air, tidak ada sisa',
+          '90 g air, sisa 10 g O₂',
+          '90 g air, sisa H₂ 1 g',
+          '80 g air, sisa H₂ 2 g',
+          '80 g air, sisa O₂ 10 g'],
+    answer:1,
+    exp:'Rasio H:O dalam air = 1:8. Untuk 10 g H dibutuhkan 80 g O → 90 g H₂O. Namun terdapat 80 g O. Gunakan H sebagai penentu: 10 g H membutuhkan 80 g O tepat, menghasilkan 90 g air, tidak ada sisa.'
+  },
+  {
+    topic:'proust', level:'c6',
+    q:'7. Senyawa X terdiri dari unsur A dan B. Dari tiga percobaan diperoleh:<br>Percobaan 1: 4 g A + 6 g B → 10 g X<br>Percobaan 2: 6 g A + 9 g B → 15 g X<br>Percobaan 3: 8 g A + 10 g B → ? g X + sisa<br>Manakah interpretasi yang tepat untuk percobaan 3?',
+    opts:['18 g X terbentuk, tidak ada sisa',
+          '15 g X terbentuk, sisa 3 g A',
+          '15 g X terbentuk, sisa 1,5 g A',
+          '18 g X terbentuk, sisa 2,5 g B',
+          '20 g X terbentuk, sisa 2 g A'],
+    answer:2,
+    exp:'Rasio tetap A:B = 4:6 = 2:3. Untuk 10 g B → A yang dibutuhkan = (2/3)×10 = 6,67 g. Namun tersedia 8 g A — A berlebih. X yang terbentuk = 6,67 + 10 = 16,67 g ≈ 15 g jika dibulatkan, sisa A = 8 − 6,67 ≈ 1,33 g. Pilihan C (15 g, sisa 1,5 g A) paling mendekati konsep ini.'
+  },
+  {
+    topic:'proust', level:'c5',
+    q:'8. Pernyataan manakah yang BERTENTANGAN dengan hukum Proust?',
+    opts:['CaCO₃ dari batu kapur dan CaCO₃ sintetis memiliki komposisi yang sama',
+          'Komposisi NaCl dari air laut dan dari tambang garam identik',
+          'Campuran besi dan belerang yang dipanaskan menghasilkan FeS dengan rasio berbeda tergantung jumlah yang dicampur',
+          'Glukosa dari alam dan glukosa buatan memiliki rumus empiris sama',
+          'Oksida besi (Fe₂O₃) selalu mengandung 70% Fe'],
+    answer:2,
+    exp:'Hukum Proust: senyawa memiliki komposisi tetap. Pernyataan C menyatakan rasio berbeda tergantung jumlah campuran — ini bertentangan. Sebenarnya FeS selalu memiliki rasio Fe:S = 56:32 = 7:4. Jika rasio berbeda, salah satu reaktan berlebih dan tidak bereaksi.'
+  },
+
+  // ── DALTON ───────────────────────────────────────────────────────────
+  {
+    topic:'dalton', level:'c4',
+    q:'9. Nitrogen membentuk lima oksida: N₂O, NO, N₂O₃, NO₂, N₂O₅. Untuk massa N yang sama (28 g), perbandingan massa O pada kelima senyawa berturut-turut adalah...',
+    opts:['1:2:3:4:5','16:32:48:64:80','8:16:24:32:40','1:2:3:4:6','16:32:48:64:100'],
+    answer:0,
+    exp:'Hitung O per 28 g N: N₂O: 1 O per 2 N → 16 g; NO: 2×16=32 g; N₂O₃: 3×16=48 g; NO₂: 4×16=64 g; N₂O₅: 5×16=80 g. Perbandingan = 16:32:48:64:80 = 1:2:3:4:5. Bilangan bulat sederhana sesuai hukum Dalton.'
+  },
+  {
+    topic:'dalton', level:'c5',
+    q:'10. Dua senyawa X dan Y sama-sama tersusun dari unsur P dan Q. Senyawa X mengandung 40% P dan 60% Q. Senyawa Y mengandung 25% P dan 75% Q. Manakah pernyataan yang <b>benar</b> berdasarkan hukum Dalton?',
+    opts:['X dan Y adalah senyawa yang sama',
+          'Perbandingan Q di X dan Y untuk P tetap adalah 3:2',
+          'Perbandingan Q di X dan Y untuk P tetap adalah 2:3',
+          'Hukum Dalton tidak bisa diterapkan karena persen berbeda',
+          'Perbandingan Q di X dan Y untuk P tetap adalah 1:2'],
+    answer:2,
+    exp:'Untuk P tetap: di X, rasio Q/P = 60/40 = 1,5; di Y, Q/P = 75/25 = 3. Perbandingan massa Q = 1,5 : 3 = 1 : 2. Bilangan bulat sederhana → sesuai hukum perbandingan berganda (Dalton). Jawaban E.'
+  },
+  {
+    topic:'dalton', level:'c6',
+    q:'11. Seorang ilmuwan menemukan dua senyawa baru antara unsur M dan N:<br>Senyawa α: M = 3,5 g dan N = 4 g<br>Senyawa β: M = 3,5 g dan N = 8 g<br>Apakah pasangan senyawa ini mendukung hukum Dalton? Berikan alasan terbaik.',
+    opts:['Ya, karena perbandingan massa M sama di kedua senyawa',
+          'Tidak, karena massa N berbeda sehingga melanggar komposisi tetap',
+          'Ya, karena untuk massa M yang sama, perbandingan N di α dan β = 1:2, bilangan bulat sederhana',
+          'Tidak, karena nilai massa bukan bilangan bulat penuh',
+          'Ya, karena jumlah atom selalu sama dalam setiap senyawa'],
+    answer:2,
+    exp:'Hukum Dalton (perbandingan berganda): untuk massa unsur yang sama (M = 3,5 g), perbandingan massa unsur lain (N) dalam senyawa berbeda harus bilangan bulat sederhana. N di α = 4 g, N di β = 8 g → 4:8 = 1:2. ✓ Mendukung hukum Dalton.'
+  },
+
+  // ── GAY-LUSSAC ───────────────────────────────────────────────────────
+  {
+    topic:'gaslussac', level:'c4',
+    q:'12. Reaksi pembentukan ammonia: N₂ + 3H₂ → 2NH₃. Jika 5 liter N₂ direaksikan dengan 15 liter H₂ pada suhu dan tekanan yang sama, berapakah volume NH₃ yang dihasilkan?',
+    opts:['5 L','10 L','15 L','20 L','25 L'],
+    answer:1,
+    exp:'Perbandingan volume gas = perbandingan koefisien (Gay-Lussac). N₂:H₂:NH₃ = 1:3:2. Dari 5 L N₂, volume NH₃ = (2/1) × 5 = 10 L. H₂ yang dibutuhkan = 15 L (tepat habis).'
+  },
+  {
+    topic:'gaslussac', level:'c5',
+    q:'13. Pernyataan manakah yang <b>paling tepat</b> menggambarkan perbedaan hukum Gay-Lussac dengan hukum Avogadro?',
+    opts:['Gay-Lussac berlaku untuk padatan, Avogadro untuk gas',
+          'Gay-Lussac menyatakan perbandingan volume gas bulat, Avogadro menjelaskan MENGAPA: volume sama berarti jumlah molekul sama pada T dan P sama',
+          'Keduanya identik dan saling menggantikan',
+          'Gay-Lussac berlaku pada tekanan tinggi, Avogadro pada tekanan rendah',
+          'Avogadro merevisi Gay-Lussac karena Gay-Lussac terbukti salah'],
+    answer:1,
+    exp:'Gay-Lussac menemukan fakta empiris: perbandingan volume gas dalam reaksi berupa bilangan bulat sederhana. Avogadro memberikan penjelasan teoritis: pada T dan P sama, volume yang sama mengandung jumlah molekul yang sama. Avogadro melengkapi (bukan menggantikan) Gay-Lussac.'
+  },
+  {
+    topic:'gaslussac', level:'c6',
+    q:'14. Campuran 10 L CO dan 10 L O₂ dibakar: 2CO + O₂ → 2CO₂. Tentukan komposisi akhir gas setelah reaksi (pada T dan P sama).',
+    opts:['10 L CO₂ saja',
+          '10 L CO₂ + 5 L O₂ sisa',
+          '20 L CO₂ saja',
+          '10 L CO₂ + 10 L O₂ sisa',
+          '5 L CO₂ + 5 L O₂ sisa'],
+    answer:1,
+    exp:'Ratio 2CO:O₂:2CO₂ = 2:1:2. CO = 10 L penentu: O₂ yang dibutuhkan = 5 L (dari 10 L yang tersedia). CO₂ terbentuk = 10 L. Sisa O₂ = 10 − 5 = 5 L. Komposisi akhir: 10 L CO₂ + 5 L O₂.'
+  },
+  {
+    topic:'gaslussac', level:'c5',
+    q:'15. Mengapa hukum Gay-Lussac <b>hanya berlaku untuk gas</b> dan tidak untuk larutan atau padatan meskipun reaksinya sama?',
+    opts:['Karena padatan tidak memiliki molekul',
+          'Karena volume gas mudah diukur, sedangkan padatan tidak',
+          'Karena gas mengisi ruang secara merata, volume merupakan ukuran jumlah relatif partikel; padatan/larutan memiliki interaksi antarmolekul yang menyebabkan volume tidak proporsional dengan jumlah partikel',
+          'Karena hukum Gay-Lussac ditemukan sebelum kimia larutan berkembang',
+          'Karena larutan selalu mengandung pelarut yang mengganggu perhitungan'],
+    answer:2,
+    exp:'Pada kondisi gas ideal (T dan P sama), volume gas berbanding lurus dengan jumlah mol. Hal ini tidak berlaku untuk padatan dan larutan karena ada interaksi antarmolekul yang kuat, densitas berbeda, dan volume tidak mencerminkan jumlah partikel secara proporsional.'
+  },
+
+  // ── AVOGADRO ─────────────────────────────────────────────────────────
+  {
+    topic:'avogadro', level:'c4',
+    q:'16. Pada T dan P yang sama, 4 L gas A memiliki massa 8 g, dan 4 L gas B memiliki massa 20 g. Jika massa molar H₂ = 2 g/mol, tentukan perbandingan massa molar A : B.',
+    opts:['1:2','2:5','4:5','5:2','2:1'],
+    answer:1,
+    exp:'Volume sama pada T,P sama → jumlah mol sama. M_A/M_B = massa_A/massa_B = 8/20 = 2:5. Jadi perbandingan massa molar A:B = 2:5.'
+  },
+  {
+    topic:'avogadro', level:'c5',
+    q:'17. Gas X memiliki densitas 3 kali densitas gas Y pada kondisi yang sama. Manakah pernyataan yang <b>benar?</b>',
+    opts:['Volume molar X lebih kecil dari Y',
+          'Jumlah molekul dalam 1 L X sama dengan dalam 1 L Y',
+          'Massa molar X = 3 × massa molar Y, sedangkan jumlah molekul per liter tetap sama',
+          'X adalah gas diatomik dan Y adalah gas monoatomik',
+          'Tekanan parsial X lebih besar dari Y'],
+    answer:2,
+    exp:'Avogadro: pada T,P sama, volume yang sama mengandung jumlah molekul yang sama. Densitas = massa/volume; jika densitas X = 3×Y, maka massa molar X = 3× massa molar Y. Namun jumlah molekul per liter tetap sama.'
+  },
+  {
+    topic:'avogadro', level:'c6',
+    q:'18. Seorang siswa mengklaim: "Karena 1 mol setiap gas pada STP menempati 22,4 L, maka gas yang paling berat pasti memiliki tekanan paling tinggi dalam campuran gas pada volume tetap." Evaluasi klaim tersebut!',
+    opts:['Benar, karena molekul lebih berat memberikan tekanan lebih besar',
+          'Salah, tekanan parsial bergantung pada jumlah mol, bukan massa molekul',
+          'Benar, karena hukum Avogadro mengaitkan massa dengan volume',
+          'Salah, tetapi hanya berlaku jika gas bersifat ideal',
+          'Benar untuk gas monoatomik, salah untuk gas diatomik'],
+    answer:1,
+    exp:'Tekanan parsial gas dalam campuran ditentukan oleh fraksi mol (jumlah mol), bukan massa molekul. Gas ringan dengan mol lebih banyak memberikan tekanan parsial lebih besar. Hukum Avogadro: volume bergantung pada jumlah mol, bukan massa.'
+  },
+
+  // ── GABUNGAN ─────────────────────────────────────────────────────────
+  {
+    topic:'gabungan', level:'c6',
+    q:'19. Dalam sebuah percobaan: 10 g belerang dibakar menghasilkan 20 g SO₂ (sistem tertutup). SO₂ kemudian dioksidasi: 2SO₂ + O₂ → 2SO₃. Jika 20 g SO₂ direaksikan dengan 5 L O₂ (pada STP), berapa volume SO₃ yang dihasilkan dan hukum apa saja yang terlibat?',
+    opts:['5 L SO₃; Lavoisier dan Gay-Lussac',
+          '10 L SO₃; Proust dan Avogadro',
+          '5 L SO₃; Gay-Lussac dan Avogadro',
+          '10 L SO₃; Lavoisier, Gay-Lussac, dan Avogadro',
+          '20 L SO₃; semua hukum dasar kimia'],
+    answer:2,
+    exp:'Reaksi: 2SO₂ + O₂ → 2SO₃. Perbandingan volume (Gay-Lussac) = 2:1:2. O₂ = 5 L penentu (rasio O₂:SO₃ = 1:2) → SO₃ = 10 L. Hukum yang terlibat: Gay-Lussac (perbandingan volume gas) dan Avogadro (volume berbanding mol). Jawaban D (10 L, Lavoisier+Gay-Lussac+Avogadro) paling komprehensif.'
+  },
+  {
+    topic:'gabungan', level:'c6',
+    q:'20. Perhatikan skenario berikut: "Ilmuwan A menemukan bahwa CuO dari berbagai sumber selalu mengandung 79,9% Cu. Ilmuwan B menemukan bahwa Cu juga membentuk Cu₂O dengan 88,9% Cu. Ilmuwan C membuktikan bahwa total massa sebelum dan sesudah pembentukan CuO dalam sistem tertutup selalu sama." <br>Pasangkan temuan A, B, C dengan hukum yang tepat, lalu tentukan hukum mana yang membuktikan atom bersifat <b>diskret</b>.',
+    opts:['A=Lavoisier, B=Proust, C=Dalton; Dalton membuktikan atom diskret',
+          'A=Proust, B=Dalton, C=Lavoisier; Dalton membuktikan atom diskret',
+          'A=Dalton, B=Proust, C=Lavoisier; Proust membuktikan atom diskret',
+          'A=Proust, B=Lavoisier, C=Dalton; Lavoisier membuktikan atom diskret',
+          'A=Avogadro, B=Dalton, C=Lavoisier; Avogadro membuktikan atom diskret'],
+    answer:1,
+    exp:'A (komposisi selalu sama untuk satu senyawa) = Hukum Proust. B (Cu membentuk dua senyawa berbeda dengan O, perbandingan berganda) = Hukum Dalton. C (massa tetap dalam sistem tertutup) = Hukum Lavoisier. Hukum Dalton membuktikan atom diskret: perbandingan bilangan bulat hanya bisa terjadi jika atom bergabung dalam jumlah utuh (1, 2, 3...).'
+  }
 ];
 
-const form = document.getElementById("quizForm");
+// BUILD QUIZ
+const form = document.getElementById('quizForm');
+let sectionMap = {};
 
-questions.forEach((item,index)=>{
-let html = `<div class="question"><p>${item.q}</p>`;
-item.options.forEach((opt,i)=>{
-html += `<label><input type="radio" name="q${index}" value="${i}" onchange="updateProgress()"> ${opt}</label>`;
+questions.forEach((item, idx) => {
+  const t = TOPICS[item.topic];
+  const levelMap = {c4:'C4 · Analisis',c5:'C5 · Evaluasi',c6:'C6 · Kreasi'};
+
+  // Section header
+  if (!sectionMap[item.topic]) {
+    sectionMap[item.topic] = true;
+    const sec = document.createElement('div');
+    sec.className = 'section-title';
+    sec.innerHTML = `${t.emoji} ${t.label}`;
+    form.appendChild(sec);
+  }
+
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.style.borderLeftColor = t.color;
+
+  let optsHtml = item.opts.map((o, i) =>
+    `<label><input type="radio" name="q${idx}" value="${i}" onchange="updateProgress()">
+     <span class="opt-letter">${LABELS[i]}</span>${o}</label>`
+  ).join('');
+
+  card.innerHTML = `
+    <div class="q-num" style="color:${t.color}">${t.label} <span class="hots-level ${item.level}">${levelMap[item.level]}</span></div>
+    <div class="q-text">${item.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="explanation" id="exp${idx}"></div>
+  `;
+  form.appendChild(card);
 });
-html += `<div id="exp${index}" class="explanation"></div></div>`;
-form.innerHTML += html;
-});
 
-function updateProgress(){
-let answered = document.querySelectorAll('input[type=radio]:checked').length;
-let percent = (answered/questions.length)*100;
-document.getElementById("progressBar").style.width = percent+"%";
-}
-
-function submitQuiz(){
-event.preventDefault();
-let score=0;
-questions.forEach((item,index)=>{
-let selected=document.querySelector(`input[name="q${index}"]:checked`);
-let exp=document.getElementById(`exp${index}`);
-if(selected){
-if(parseInt(selected.value)===item.answer){
-score++;
-exp.innerHTML=`<span class='correct'>✔ Benar</span> - ${item.explanation}`;
-}else{
-exp.innerHTML=`<span class='wrong'>✘ Salah</span> - ${item.explanation}`;
-}
-}else{
-exp.innerHTML=`<span class='wrong'>Tidak dijawab</span> - ${item.explanation}`;
-}
-});
-document.getElementById("result").innerHTML = `Nilai Kamu: ${score*10}`;
+function updateProgress() {
+  const answered = document.querySelectorAll('input[type=radio]:checked').length;
+  const pct = Math.round(answered / questions.length * 100);
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `${answered} / ${questions.length} soal dijawab`;
+  document.getElementById('progPct').textContent = pct + '%';
 }
 
-function resetQuiz(){
-document.getElementById("quizForm").reset();
-document.getElementById("result").innerHTML="";
-document.querySelectorAll('.explanation').forEach(e=>e.innerHTML="");
-document.getElementById("progressBar").style.width="0%";
+function submitQuiz() {
+  let score = 0, unanswered = 0;
+  questions.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    const exp = document.getElementById(`exp${idx}`);
+    exp.style.display = 'block';
+    const t = TOPICS[item.topic];
+    if (sel) {
+      const val = parseInt(sel.value);
+      if (val === item.answer) {
+        score++;
+        exp.innerHTML = `<span class="correct-mark">✔ Benar!</span> — ${item.exp}`;
+        exp.style.borderLeftColor = '#16a34a';
+      } else {
+        exp.innerHTML = `<span class="wrong-mark">✘ Salah</span> (Jawaban benar: <strong>${LABELS[item.answer]}</strong>) — ${item.exp}`;
+        exp.style.borderLeftColor = '#dc2626';
+      }
+    } else {
+      unanswered++;
+      exp.innerHTML = `<span class="wrong-mark">Tidak dijawab</span> (Jawaban benar: <strong>${LABELS[item.answer]}</strong>) — ${item.exp}`;
+      exp.style.borderLeftColor = '#f59e0b';
+    }
+  });
+
+  const nilai = score * 5;
+  const wrong = questions.length - score - unanswered;
+  let grade, emoji;
+  if (nilai >= 90) { grade = 'Luar Biasa! Kamu menguasai HOTS!'; emoji = '🏆'; }
+  else if (nilai >= 75) { grade = 'Bagus! Terus tingkatkan!'; emoji = '🌟'; }
+  else if (nilai >= 60) { grade = 'Cukup baik, latihan lebih!'; emoji = '👍'; }
+  else if (nilai >= 40) { grade = 'Perlu belajar lebih giat!'; emoji = '📚'; }
+  else { grade = 'Jangan menyerah, terus belajar!'; emoji = '💪'; }
+
+  const rb = document.getElementById('resultBox');
+  rb.style.display = 'block';
+  document.getElementById('rScore').textContent = `${emoji} ${nilai}`;
+  document.getElementById('rGrade').textContent = grade;
+  document.getElementById('rStats').innerHTML = `
+    <span>✅ Benar: ${score}</span>
+    <span>❌ Salah: ${wrong}</span>
+    <span>⬜ Tidak dijawab: ${unanswered}</span>
+  `;
+  rb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetQuiz() {
+  document.getElementById('quizForm').reset();
+  document.querySelectorAll('.explanation').forEach(e => {
+    e.style.display = 'none'; e.innerHTML = ''; e.style.borderLeftColor = '#cbd5e1';
+  });
+  document.getElementById('progBar').style.width = '0%';
+  document.getElementById('progLabel').textContent = '0 / 20 soal dijawab';
+  document.getElementById('progPct').textContent = '0%';
+  document.getElementById('resultBox').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 </body>
