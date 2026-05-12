@@ -87,8 +87,7 @@ sup{vertical-align:super;font-size:0.8em;}
 
   <!-- HERO -->
   <div class="hero">
-    <div class="hots-badge">HOTS · LEVEL C4–C6</div>
-    <h1>🧪 Hukum-Hukum Dasar Kimia</h1>
+<h1>🧪 Hukum-Hukum Dasar Kimia</h1>
     <p>20 Soal Higher Order Thinking Skills — Analisis, Evaluasi & Kreasi<br>Mencakup 5 hukum dasar: Lavoisier · Proust · Dalton · Gay-Lussac · Avogadro</p>
   </div>
 
@@ -100,9 +99,7 @@ sup{vertical-align:super;font-size:0.8em;}
     <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div> Gay-Lussac</div>
     <div class="leg-item"><div class="leg-dot" style="background:#3b82f6"></div> Avogadro</div>
     <div class="leg-item"><div class="leg-dot" style="background:#a855f7"></div> Gabungan</div>
-    <div class="leg-item" style="gap:4px;"><span class="hots-level c4">C4</span>Analisis</div>
-    <div class="leg-item" style="gap:4px;"><span class="hots-level c5">C5</span>Evaluasi</div>
-    <div class="leg-item" style="gap:4px;"><span class="hots-level c6">C6</span>Kreasi</div>
+
   </div>
 
   <!-- PROGRESS -->
@@ -361,8 +358,6 @@ let sectionMap = {};
 
 questions.forEach((item, idx) => {
   const t = TOPICS[item.topic];
-  const levelMap = {c4:'C4 · Analisis',c5:'C5 · Evaluasi',c6:'C6 · Kreasi'};
-
   // Section header
   if (!sectionMap[item.topic]) {
     sectionMap[item.topic] = true;
@@ -382,7 +377,7 @@ questions.forEach((item, idx) => {
   ).join('');
 
   card.innerHTML = `
-    <div class="q-num" style="color:${t.color}">${t.label} <span class="hots-level ${item.level}">${levelMap[item.level]}</span></div>
+    <div class="q-num" style="color:${t.color}">${t.label}</div>
     <div class="q-text">${item.q}</div>
     <div class="options">${optsHtml}</div>
     <div class="explanation" id="exp${idx}"></div>
